@@ -736,7 +736,7 @@ var colors = map[string]uint32{
 var builtinVars = map[string]func(c *compiler) cx{}
 
 func init() {
-	for _, k := range []string{"open", "high", "low", "close", "volume", "hl2", "hlc3", "ohlc4", "hlcc4"} {
+	for _, k := range []string{"open", "high", "low", "close", "volume", "buy_volume", "hl2", "hlc3", "ohlc4", "hlcc4"} {
 		builtinVars[k] = func(*compiler) cx { return barX(k) }
 	}
 	consts := map[string]float64{

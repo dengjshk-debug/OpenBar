@@ -153,3 +153,26 @@ plot(tm)
 	checkPlot(t, m, 0, na, na, na, 1)
 	checkPlot(t, m, 1, na, na, na, 2*3_600_000)
 }
+
+
+// buy_volume is a Pine source backed by the bar's taker-buy base volume.
+func TestBuyVolumeBuiltinHistoryAndInputSource(t *testing.T) {
+	bars := []market.Bar{
+		{T: 0, O: 10, H: 11, L: 9, C: 10, V: 100, Buy: 31},
+		{T: 3_600_000, O: 10, H: 12, L: 9, C: 11, V: 200, Buy: 72},
+		{T: 7_200_000, O: 11, H: 13, L: 10, C: 12, V: 300, Buy: 123},
+	}
+	src := `//@version=6
+indicator("buy volume")
+plot(buy_volume)
+plot(buy_volume[1])
+plot(input.source(buy_volume, "Source"))
+`
+	s, m := run(t, src, bars)
+	if len(s.Inputs) != 1 || s.Inputs[0].Kind != "source" || s.Inputs[0].Def != float64(indexOf(Sources, "buy_volume")) {
+		t.Fatalf("input.source default = %+v; sources = %v", s.Inputs, Sources)
+	}
+	checkPlot(t, m, 0, 31, 72, 123)
+	checkPlot(t, m, 1, na, 31, 72)
+	checkPlot(t, m, 2, 31, 72, 123)
+}

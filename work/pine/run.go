@@ -119,7 +119,7 @@ func (m *Machine) FixedInputs() []FixedInput {
 }
 
 // Sources are what input.source picks from.
-var Sources = []string{"close", "open", "high", "low", "hl2", "hlc3", "ohlc4", "hlcc4", "volume"}
+var Sources = []string{"close", "open", "high", "low", "hl2", "hlc3", "ohlc4", "hlcc4", "volume", "buy_volume"}
 
 // Plot styles.
 const (
@@ -765,6 +765,8 @@ func sourceOf(b market.Bar, key string) float64 {
 		return (b.H + b.L + 2*b.C) / 4
 	case "volume":
 		return b.V
+	case "buy_volume":
+		return b.Buy
 	}
 	return b.C
 }
