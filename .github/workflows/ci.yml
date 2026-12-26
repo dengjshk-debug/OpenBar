@@ -22,9 +22,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-15, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: work/go.mod
           cache-dependency-path: work/go.sum
@@ -50,9 +50,9 @@ jobs:
     name: Cross-compile & Tools
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: work/go.mod
           cache-dependency-path: work/go.sum
@@ -88,9 +88,9 @@ jobs:
             platform: linux/amd64
             name: pr-preview-linux-amd64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: work/go.mod
           cache-dependency-path: work/go.sum
@@ -98,7 +98,7 @@ jobs:
       - name: Build unsigned preview
         run: go run tools/release.go build -allow-unsigned -platform ${{ matrix.platform }} -out outputs
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.name }}
           path: outputs/release/*
